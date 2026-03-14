@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <title>Golf Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>Golf Dashboard</h1>
+        <div class="sync-controls">
+          <button id="refresh-button" type="button">Refresh</button>
+          <button id="update-button" type="button">Update PWA</button>
+        </div>
+        <div class="sync-mode-controls">
+          <label>Sync mode
+            <select id="sync-mode-select">
+              <option value="local">Local</option>
+              <option value="remote">Remote</option>
+            </select>
+          </label>
+          <label>Remote API URL
+            <input id="remote-endpoint" type="url" value="http://localhost:4000/api/rounds" placeholder="https://your-server.com/api/rounds" />
+          </label>
+          <button id="test-remote" type="button">Test Remote</button>
+          <span id="sync-indicator" class="small-muted"></span>
+        </div>
+        <div id="status" class="status">Status: <span id="status-text">Initializing...</span></div>
+      </header>
+
+      <div id="pull-to-refresh">Pull to refresh</div>
+      <main>
+        <section id="dashboard">
+          <div class="card">
+            <h2>Membership ROI</h2>
+            <div id="roi-summary">Loading...</div>
+            <div id="roi-progress" class="progress"><div class="progress-fill" style="width:0%"></div></div>
+          </div>
+
+          <div class="card">
+            <h2>Estimated Handicap</h2>
+            <div id="handicap">--</div>
+          </div>
+
+          <div class="card full">
+            <h2>Round Entry</h2>
+            <form id="round-form">
+              <label>Date <input type="date" id="date" required></label>
+              <label>Course <input id="course" list="course-presets" value="Deer Run" required></label>
+              <datalist id="course-presets">
+                <option value="Deer Run" data-rating="72.0" data-slope="113"></option>
+                <option value="Pine Hills" data-rating="70.5" data-slope="110"></option>
+                <option value="Green Valley" data-rating="71.2" data-slope="114"></option>
+              </datalist>
+              <label>Course Type
+                <select id="course-type">
+                  <option value="Deer Run">Deer Run</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label><input type="checkbox" id="holes-9"> 9 holes (unchecked for 18-hole)</label>
+              <label>Score <input type="number" id="score" required min="1"></label>
+              <input type="hidden" id="rating" value="72.0">
+              <input type="hidden" id="slope" value="113">
+              <div class="form-actions">
+                <button type="submit">Add Round</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card full">
+            <h2>Charts</h2>
+            <div class="chart-row">
+              <div class="chart-card"><h3>Handicap Trend</h3><canvas id="handicapTrendChart" width="320" height="200"></canvas></div>
+              <div class="chart-card"><h3>Rounds per Month</h3><canvas id="roundsMonthChart" width="320" height="200"></canvas></div>
+            </div>
+            <div class="chart-row">
+              <div class="chart-card full"><h3>Score Distribution</h3><canvas id="scoreDistributionChart" width="700" height="220"></canvas></div>
+            </div>
+            <div class="chart-actions"><button id="export-csv">Export CSV</button></div>
+          </div>
+
+          <div class="card full">
+            <h2>Round History</h2>
+            <table id="round-table">
+              <thead><tr><th>Date</th><th>Course</th><th>Holes</th><th>Score</th><th>Rating</th><th>Slope</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+
+        </section>
+      </main>
+
+      <footer>
+        <small>Local data only. No internet required. <span id="app-version">v0.1.0</span></small>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "golf-dashboard",
+  "version": "0.1.0",
+  "description": "Golf Membership ROI & Handicap Analytics",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "web": "node server.js",
+    "start:web": "npm run web",
+    "start:remote": "npm run server & npm start",
+    "verify": "node verify.js",
+    "deploy": "npm run dist",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "electron": "^25.0.0",
+    "electron-builder": "^24.6.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "build": {
+    "appId": "com.golfdashboard.app",
+    "files": ["**/*"],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "GolfDashboard-${version}-win.exe"
+    },
+    "nsis": {
+      "perMachine": false,
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
